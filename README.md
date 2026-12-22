@@ -37,8 +37,17 @@ LocalBusiness data (JSON-LD, including address, geo, phone and opening hours) is
 
 ## Design
 
-- Colours and fonts are tokens at the top of `src/styles/main.css` (forest green, ivory/sand neutrals, gold accent).
+- Tailwind CSS v4 is configured via `@tailwindcss/vite` (`vite.config.js`, `src/styles/tailwind.css`). Brand tokens are available as utilities such as `bg-forest-800`, `text-gold-400`, `bg-ivory`, `font-display` and `font-body`. Preflight is skipped because the site's own reset lives in `src/styles/main.css`.
+- The existing component styles live in `src/styles/main.css`, `components.css` and `responsive.css`; colours and fonts are tokens at the top of `main.css` (forest green, ivory/sand neutrals, gold accent).
 - Phones get a bottom action bar (Call · WhatsApp · Directions); desktop gets a floating WhatsApp button.
+
+## Deploy to Vercel
+
+`vercel.json` is included: Vercel runs `npm run build` and serves `dist/`, with an SPA rewrite to `/index.html`. Import the repo in Vercel (or run `npx vercel`) — no extra settings needed.
+
+## Routing
+
+This is a single page with in-page anchor links, so `react-router-dom` is not installed. The SPA rewrite in `vercel.json` is already in place, so if the site later moves to React with `react-router-dom`, deep links will work on refresh.
 
 ## Photos
 

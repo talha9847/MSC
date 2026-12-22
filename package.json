@@ -11,6 +11,8 @@
     "preview:phone": "vite preview --host"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "vite": "^6.0.0"
   },
   "dependencies": {
